@@ -22,7 +22,7 @@ export default function ConfettiCelebration() {
     }
 
     const reducedMotionQuery = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
+      "(prefers-reduced-motion: reduce)",
     );
 
     if (reducedMotionQuery.matches) {
@@ -38,7 +38,7 @@ export default function ConfettiCelebration() {
       setViewport((current) =>
         current && current.width === width && current.height === height
           ? current
-          : { width, height }
+          : { width, height },
       );
     }
 
