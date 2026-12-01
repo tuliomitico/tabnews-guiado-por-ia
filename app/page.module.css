@@ -67,8 +67,15 @@
 .metricValue {
   font-size: 2rem;
   font-weight: 700;
+  line-height: 1.25;
+  min-height: 1.25em;
   font-variant-numeric: tabular-nums;
   color: #1a7f37;
+}
+
+.metricFallback {
+  color: #57606a;
+  opacity: 0.7;
 }
 
 .link {
@@ -83,7 +90,7 @@
   text-decoration: none;
   background-color: #24292f;
   color: #ffffff;
-  transition: background-color 0.15s ease, transform 0.15s ease;
+  transition: background-color 0.15s ease;
 }
 
 .link:hover {
@@ -123,6 +130,10 @@
 
   .metricValue {
     color: #3fb950;
+  }
+
+  .metricFallback {
+    color: #8b949e;
   }
 
   .link {
