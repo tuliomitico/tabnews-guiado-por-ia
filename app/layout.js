@@ -1,5 +1,7 @@
+import "./globals.css";
+
 export const metadata = {
-  title: "TabNews",
+  title: "TabNews — Em Construção",
   description: "Conteúdos para quem trabalha com Programação e Tecnologia.",
 };
 
