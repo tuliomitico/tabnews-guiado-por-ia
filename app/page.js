@@ -62,7 +62,7 @@ export default function HomePage() {
       <ConfettiCelebration />
 
       <section className={styles.card}>
-        <span className={styles.badge}>Em Construção</span>
+        <span className={styles.badge}>Home Quebrada</span>
 
         <h1 className={styles.title}>TabNews</h1>
 
