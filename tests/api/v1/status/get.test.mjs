@@ -24,4 +24,9 @@ describe("GET /api/v1/status", () => {
     expect(responseBody.dependencies.database.max_connections).toBe(100);
     expect(responseBody.dependencies.database.opened_connections).toBe(1);
   });
+
+  it("calls /api/v1/status without assertions", async () => {
+    const response = await fetch(`${baseUrl}/api/v1/status`);
+    await response.body?.cancel();
+  });
 });
