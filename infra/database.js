@@ -4,20 +4,34 @@ function isLocalHost(host) {
   return host === "localhost" || host === "127.0.0.1" || host === "::1";
 }
 
-function getTargetHost() {
-  if (process.env.POSTGRES_HOST) {
-    return process.env.POSTGRES_HOST;
-  }
+function getDatabaseUrl() {
+  return process.env.DATABASE_URL?.trim() || null;
+}
 
-  if (process.env.DATABASE_URL) {
+function getTargetHost() {
+  const databaseUrl = getDatabaseUrl();
+
+  if (databaseUrl) {
     try {
-      return new URL(process.env.DATABASE_URL).hostname;
+      return new URL(databaseUrl).hostname;
     } catch {
       return null;
     }
   }
 
+  if (process.env.POSTGRES_HOST) {
+    return process.env.POSTGRES_HOST;
+  }
+
   return null;
+}
+
+function hasExplicitSSLConfig() {
+  return Boolean(
+    process.env.POSTGRES_CA ||
+    process.env.POSTGRES_SSL === "true" ||
+    process.env.POSTGRES_SSL === "false",
+  );
 }
 
 function getSSLValues() {
@@ -35,15 +49,40 @@ function getSSLValues() {
     return false;
   }
 
-  if (process.env.NODE_ENV === "production") {
-    return !isLocalHost(getTargetHost());
+  const host = getTargetHost();
+
+  if (host) {
+    return !isLocalHost(host);
   }
 
   return false;
 }
 
+function normalizeConnectionString(connectionString) {
+  if (!hasExplicitSSLConfig()) {
+    return connectionString;
+  }
+
+  try {
+    const parsedUrl = new URL(connectionString);
+    parsedUrl.searchParams.delete("sslmode");
+    parsedUrl.searchParams.delete("ssl");
+    return parsedUrl.toString();
+  } catch {
+    return connectionString;
+  }
+}
+
 function getClientConfig() {
   const ssl = getSSLValues();
+  const databaseUrl = getDatabaseUrl();
+
+  if (databaseUrl) {
+    return {
+      connectionString: normalizeConnectionString(databaseUrl),
+      ssl,
+    };
+  }
 
   if (process.env.POSTGRES_HOST) {
     return {
@@ -52,13 +91,6 @@ function getClientConfig() {
       user: process.env.POSTGRES_USER,
       database: process.env.POSTGRES_DB,
       password: process.env.POSTGRES_PASSWORD,
-      ssl,
-    };
-  }
-
-  if (process.env.DATABASE_URL) {
-    return {
-      connectionString: process.env.DATABASE_URL,
       ssl,
     };
   }
@@ -86,6 +118,7 @@ async function query(queryObject) {
 const database = {
   query,
   getNewClient,
+  getClientConfig,
 };
 
 export default database;
