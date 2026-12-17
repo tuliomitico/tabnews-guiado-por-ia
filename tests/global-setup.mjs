@@ -1,6 +1,9 @@
 import { spawn } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import net from "node:net";
+import { resolve } from "node:path";
+import { parseEnv } from "node:util";
 
 const require = createRequire(import.meta.url);
 const HOST = "127.0.0.1";
@@ -115,17 +118,36 @@ async function waitForServer(baseUrl, childProcess, getLogs) {
   }
 }
 
+function loadDevelopmentEnv() {
+  try {
+    const envPath = resolve(process.cwd(), ".env.development");
+    const content = readFileSync(envPath, "utf8");
+    return parseEnv(content);
+  } catch (error) {
+    if (
+      error &&
+      typeof error === "object" &&
+      "code" in error &&
+      error.code === "ENOENT"
+    ) {
+      return {};
+    }
+    throw error;
+  }
+}
+
 export default async function setup(project) {
   const port = await getAvailablePort();
   const baseUrl = `http://${HOST}:${port}`;
   const nextBin = require.resolve("next/dist/bin/next");
+  const devEnv = loadDevelopmentEnv();
 
   const serverProcess = spawn(
     process.execPath,
     [nextBin, "start", "--hostname", HOST, "--port", String(port)],
     {
       cwd: process.cwd(),
-      env: { ...process.env, NODE_ENV: "production" },
+      env: { ...devEnv, ...process.env, NODE_ENV: "production" },
       detached: process.platform !== "win32",
       stdio: ["ignore", "pipe", "pipe"],
     },
