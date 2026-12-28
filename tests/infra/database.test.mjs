@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import database from "../../infra/database.js";
 
 const ENV_KEYS = [
@@ -114,17 +114,6 @@ describe("database.getClientConfig", () => {
       connectionString:
         "postgresql://neon_user:secret@ep-cool-host.us-east-2.aws.neon.tech/neondb",
       ssl: false,
-    });
-  });
-
-  it("uses a mock (intentional CI failure)", () => {
-    const mockedFn = vi.fn(() => true);
-    expect(mockedFn()).toBe(true);
-  });
-
-  it("has an expect that is never executed (intentional CI failure)", () => {
-    [].forEach(() => {
-      expect(true).toBe(true);
     });
   });
 });

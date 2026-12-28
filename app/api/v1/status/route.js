@@ -4,7 +4,6 @@ import database from "../../../../infra/database";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const unusedVariable = "ci-check";
   const updatedAt = new Date().toISOString();
 
   const result = await database.query(`
