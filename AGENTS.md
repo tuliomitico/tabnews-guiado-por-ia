@@ -23,3 +23,11 @@
 ## Regras de Testes
 
 - **Toda rota (páginas e endpoints de API) precisa de um teste E2E** que acesse o servidor Next.js real e o banco de dados PostgreSQL real (sem mocks de servidor ou banco de dados).
+
+## Fluxo de Git (GitHub Flow)
+
+- **Sempre siga o GitHub Flow** para qualquer alteração no repositório:
+  1. Atualize a branch `main` local antes de iniciar o trabalho (`git checkout main && git pull origin main`).
+  2. Crie uma nova branch a partir da `main` atualizada com um nome descritivo.
+  3. Faça commits na nova branch, envie para o repositório remoto e abra um Pull Request para a `main`.
+  4. Após o merge do Pull Request, atualize a `main` local e **apague tanto a branch local quanto a branch remota**.
