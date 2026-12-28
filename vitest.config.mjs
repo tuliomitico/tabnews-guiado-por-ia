@@ -5,5 +5,8 @@ export default defineConfig({
     environment: "node",
     include: ["tests/**/*.test.{js,mjs}"],
     globalSetup: ["./tests/global-setup.mjs"],
+    expect: {
+      requireAssertions: true,
+    },
   },
 });
